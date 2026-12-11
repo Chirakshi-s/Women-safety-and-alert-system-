@@ -42,10 +42,10 @@ if (sosButton) {
             return;
         }
 
-        let msg = (data.message || "SOS sent") + ". Your request is in the emergency queue.";
-        if (data.maps_link) msg += "\n\nLocation: " + data.maps_link;
-        alert(msg);
+        alert((data.message || "SOS sent") + ". Your request is in the emergency queue.");
+        showSosActions(data.maps_link);
     });
+    
 }
 // =================================
 // LIVE LOCATION TRACKING
@@ -1235,3 +1235,65 @@ async function setupNearestSafe() {
     });
 }
 setupNearestSafe();
+// SOS ACTIONS: WhatsApp / SMS / Call for each emergency contact
+async function showSosActions(mapsLink) {
+    const sos = document.getElementById("sosButton");
+    if (!sos) return;
+
+    let box = document.getElementById("sosActions");
+    if (!box) {
+        box = document.createElement("div");
+        box.id = "sosActions";
+        sos.parentNode.appendChild(box);
+    }
+    box.innerHTML = "";
+
+    if (mapsLink) {
+        const map = document.createElement("a");
+        map.href = mapsLink;
+        map.target = "_blank";
+        map.rel = "noopener noreferrer";
+        map.textContent = "📍 Open my location in Google Maps →";
+        box.appendChild(map);
+    }
+
+    const res = await fetch("/api/contacts", { credentials: "include" });
+    const contacts = res.ok ? await res.json().catch(() => []) : [];
+
+    if (contacts.length === 0) {
+        const p = document.createElement("p");
+        p.textContent = "Add an emergency contact to send alerts.";
+        box.appendChild(p);
+        return;
+    }
+
+    const text = "EMERGENCY! I need help." +
+        (mapsLink ? " My location: " + mapsLink : "");
+
+    contacts.forEach(function(c) {
+        const number = /^\d{10}$/.test(c.phone) ? "91" + c.phone : c.phone.replace(/\D/g, "");
+
+        const row = document.createElement("div");
+        row.className = "contact-item";
+
+        const label = document.createElement("strong");
+        label.textContent = c.name + " (" + c.phone + ")";
+        row.appendChild(label);
+
+        const links = [
+            ["WhatsApp", "https://wa.me/" + number + "?text=" + encodeURIComponent(text), true],
+            ["SMS", "sms:+" + number + "?body=" + encodeURIComponent(text), false],
+            ["Call", "tel:+" + number, false]
+        ];
+
+        links.forEach(function(item) {
+            const a = document.createElement("a");
+            a.href = item[1];
+            a.textContent = " " + item[0] + " ";
+            if (item[2]) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+            row.appendChild(a);
+        });
+
+        box.appendChild(row);
+    });
+}

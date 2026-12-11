@@ -49,7 +49,7 @@ def sos():
 
     if lat is not None and lng is not None:
         location = f"{lat},{lng}"
-        maps_link = f"https://www.google.com/maps?q={lat},{lng}"
+        maps_link = f"https://www.google.com/maps/search/?api=1&query={lat},{lng}"
     else:
         location = data.get("location") or request.args.get("location", "unknown")
         maps_link = None
