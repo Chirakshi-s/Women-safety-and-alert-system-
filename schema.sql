@@ -1,0 +1,47 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  email TEXT UNIQUE NOT NULL,
+  password_hash TEXT NOT NULL,
+  is_admin INTEGER DEFAULT 0
+);
+CREATE TABLE IF NOT EXISTS emergency_contacts (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  name TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS safe_locations (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL,
+  type TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS routes (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  from_id INTEGER NOT NULL,
+  to_id INTEGER NOT NULL,
+  distance REAL NOT NULL CHECK (distance >= 0),
+  FOREIGN KEY (from_id) REFERENCES safe_locations(id),
+  FOREIGN KEY (to_id) REFERENCES safe_locations(id)
+);
+CREATE TABLE IF NOT EXISTS sos_requests (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  location TEXT,
+  status TEXT DEFAULT 'pending',
+  created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS emergency_history (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  sos_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  location TEXT,
+  status TEXT NOT NULL,
+  event_time TEXT DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (sos_id) REFERENCES sos_requests(id),
+  FOREIGN KEY (user_id) REFERENCES users(id)
+);

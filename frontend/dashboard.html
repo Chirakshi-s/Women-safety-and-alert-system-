@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Women Safety & Emergency Alert System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <span>🛡️</span>
+            <div>
+                <h2>SafeHer</h2>
+                <small>Suraksha Squad</small>
+            </div>
+        </div>
+
+        <p class="menu-heading">MAIN MENU</p>
+<nav class="sidebar-nav">
+    <a href="#home" class="active" data-page="home">🏠 Home</a>
+    <a href="#safety" data-page="safety">🛡️ Safety Features</a>
+    <a href="#services" data-page="services">📍 Emergency Services</a>
+    <a href="#precautions" data-page="precautions">🔐 Security Precautions</a>
+    <a href="#history" data-page="history">📋 Emergency History</a>
+    <a href="#profile" data-page="profile">👤 Profile & Settings</a>
+    <a href="#" id="logoutButton">Logout</a>
+</nav>
+        <div class="sidebar-bottom">
+            <p>Stay Safe. Stay Strong.</p>
+            <small>Women Safety & Emergency Alert System</small>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2>Dashboard</h2>
+                <p>Your personal safety space</p>
+            </div>
+
+            <a href="index.html" class="logout-btn">Logout ↗</a>
+        </header>
+
+        <!-- HOME -->
+        <section id="home" class="dashboard-welcome">
+            <div>
+                <span class="tagline">WELCOME TO SAFEHER</span>
+                <h1>Your Safety,<br><span>Our Priority.</span></h1>
+                <p>Stay connected, stay aware and stay protected.</p>
+            </div>
+            <div class="welcome-icon">🛡️</div>
+        </section>
+
+        <!-- SOS -->
+        <section class="sos-section">
+            <div>
+                <h2>Need Emergency Help?</h2>
+                <p>Use emergency assistance when required.</p>
+            </div>
+
+            <button class="sos-button" id="sosButton" type="button">
+                🚨 SOS
+                <small>EMERGENCY</small>
+            </button>
+        </section>
+
+        <!-- SAFETY FEATURES -->
+        <section id="safety" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">YOUR PROTECTION</span>
+                <h2>Safety Features</h2>
+                <p>Tools designed to support your personal safety.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <span>📍</span>
+                    <h3>Live Location Tracking</h3>
+                    <p>Access and share your current location.</p>
+                    <button type="button" id="locationButton">Explore →</button>
+                    <div id="locationResult" class="location-result"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>☎️</span>
+                    <h3>Emergency Contacts</h3>
+                    <p>Manage your trusted contacts.</p>
+                    <button type="button" id="contactsButton">Manage Contacts →</button>
+                    <div id="contactsResult"></div>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>💬</span>
+                    <h3>SMS Alert System</h3>
+                    <p>Send emergency notifications.</p>
+                    <button type="button" id="smsExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>📞</span>
+                    <h3>One-Tap Emergency Call</h3>
+                    <p>Quick access to emergency calling.</p>
+                    <button type="button" id="callExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🎙️</span>
+                    <h3>Voice Recording</h3>
+                    <p>Record audio with permission.</p>
+                    <button type="button" id="voiceExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🔋</span>
+                    <h3>Low Battery Alert</h3>
+                    <p>Get battery level warnings.</p>
+                    <button type="button" id="batteryExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>⏱️</span>
+                    <h3>Safe Journey Timer</h3>
+                    <p>Monitor your planned journey time.</p>
+                    <button type="button" id="journeyExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🏥</span>
+                    <h3>Medical Information</h3>
+                    <p>Manage important medical details.</p>
+                    <button type="button" id="medicalExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🤖</span>
+                    <h3>AI Safety Chatbot</h3>
+                    <p>Access safety-related guidance.</p>
+                    <button type="button" id="chatbotExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>👥</span>
+                    <h3>Community Safety Alerts</h3>
+                    <p>View community safety updates.</p>
+                    <button type="button" id="communityExploreButton">Explore →</button>
+                </div>
+
+            </div>
+        </section>
+        <!-- LIVE LOCATION FEATURE SCREEN -->
+<section id="featureScreen" class="content-section" style="display: none;">
+
+    <button type="button" id="backToSafety">
+        ← Back to Safety Features
+    </button>
+
+    <div class="section-heading">
+        <span class="tagline">YOUR LOCATION</span>
+        <h2>Live Location Tracking</h2>
+        <p>View your current location and access location details.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <span>📍</span>
+        <h3>Your Current Location</h3>
+        <p>Allow location permission to find your current position.</p>
+
+        <button type="button" id="getLocationButton">
+            Get My Location →
+        </button>
+
+        <div id="featureLocationResult" class="location-result"></div>
+    </div>
+
+</section>
+
+<!-- EMERGENCY CONTACTS FEATURE SCREEN -->
+
+<section id="contactsFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="section-heading">
+        <span class="tagline">YOUR TRUSTED PEOPLE</span>
+        <h2>Emergency Contacts</h2>
+        <p>Add and manage your trusted emergency contacts.</p>
+    </div>
+
+    <div class="dashboard-card contacts-feature-card">
+        <span>☎️</span>
+        <h3>Add Emergency Contact</h3>
+
+        <input type="text" id="featureContactName"
+               placeholder="Enter contact name">
+
+        <input type="tel" id="featureContactNumber"
+               placeholder="Enter mobile number">
+
+        <button type="button" id="featureAddContact">
+            + Add Contact
+        </button>
+
+        <div id="featureContactsList"></div>
+    </div>
+
+</section>
+<!-- SMS ALERT FEATURE SCREEN -->
+
+<section id="smsFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button" onclick="showPage('safety'); document.getElementById('smsFeatureScreen').style.display='none';">
+        ← Back to Safety Features
+    </button>
+
+    <div class="section-heading">
+        <span class="tagline">EMERGENCY NOTIFICATIONS</span>
+        <h2>SMS Alert System</h2>
+        <p>Prepare an emergency alert for your trusted contacts.</p>
+    </div>
+
+    <div class="dashboard-card">
+        <span>💬</span>
+        <h3>Emergency Message</h3>
+
+        <textarea id="emergencyMessage"
+            placeholder="Your emergency message..."
+            rows="4"></textarea>
+
+        <button type="button" id="prepareSMSButton">
+            Prepare SMS Alert →
+        </button>
+
+        <div id="smsResult"></div>
+    </div>
+
+</section>
+
+<!-- ONE-TAP EMERGENCY CALL -->
+
+<section id="callFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+
+        <h2>📞 One-Tap Emergency Call</h2>
+
+        <p>
+            Quickly connect with emergency services
+            whenever you need help.
+        </p>
+
+        <div class="emergency-call-box">
+
+            <h3>Emergency Helpline</h3>
+            <p>India Emergency Number</p>
+            <h2>112</h2>
+
+            <a href="tel:112" class="emergency-call-button">
+                📞 Call Emergency Helpline
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FEATURE 6: VOICE RECORDING -->
+
+<section id="voiceFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🎙️ Voice Recording</h2>
+        <p>Record audio when you need to keep an important safety recording.</p>
+
+        <div class="feature-action-box">
+            <div id="recordingStatus">Recording is not started.</div>
+
+            <button type="button" id="startRecordingButton" class="feature-action-button">
+                ● Start Recording
+            </button>
+
+            <button type="button" id="stopRecordingButton" class="feature-action-button" disabled>
+                ■ Stop Recording
+            </button>
+
+            <audio id="recordedAudio" controls style="display:none;"></audio>
+
+            <a id="downloadRecording" style="display:none;" download="SafeHer-Recording.webm">
+                Download Recording
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURE 7: SAFE ROUTE NAVIGATION -->
+
+<section id="routeFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🗺️ Safe Route Navigation</h2>
+        <p>Enter your destination to open walking directions in Google Maps.</p>
+
+        <div class="feature-action-box">
+            <label for="routeDestination">Enter Destination</label>
+
+            <input type="text" id="routeDestination"
+                   placeholder="Enter destination or address">
+
+            <button type="button" id="findRouteButton" class="feature-action-button">
+                Find Route →
+            </button>
+
+            <div id="routeResult"></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURE 8: NEARBY POLICE STATIONS -->
+
+<section id="policeFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🚔 Nearby Police Stations</h2>
+        <p>Find police stations near your current location.</p>
+
+        <div class="feature-action-box">
+            <button type="button" id="findPoliceButton" class="feature-action-button">
+                Find Nearby Police Stations →
+            </button>
+
+            <div id="policeResult"></div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE: NEARBY HOSPITALS -->
+
+<section id="hospitalFeatureScreen"
+         class="content-section"
+         style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+
+        <h2>🏥 Nearby Hospitals</h2>
+
+        <p>
+            Find hospitals near your current location.
+        </p>
+
+        <div class="feature-action-box">
+
+            <button type="button"
+                    id="findHospitalButton"
+                    class="feature-action-button">
+                Find Nearby Hospitals →
+            </button>
+
+            <div id="hospitalResult"></div>
+
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 9: LOW BATTERY ALERT -->
+
+<section id="batteryFeatureScreen" class="content-section" style="display:none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🔋 Low Battery Alert</h2>
+        <p>Check your device battery level and get a warning when it is low.</p>
+
+        <div class="feature-action-box">
+            <h3 id="batteryLevel">Battery level: Checking...</h3>
+            <div id="batteryStatus">Checking battery status...</div>
+
+            <button type="button" id="checkBatteryButton"
+                    class="feature-action-button">
+                Check Battery →
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURE 10: SAFE JOURNEY TIMER -->
+
+<section id="journeyFeatureScreen" class="content-section" style="display:none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>⏱️ Safe Journey Timer</h2>
+        <p>Set a timer for your planned journey.</p>
+
+        <div class="feature-action-box">
+            <label for="journeyMinutes">Journey duration (minutes)</label>
+
+            <input type="number" id="journeyMinutes"
+                   min="1" max="1440" placeholder="Enter minutes">
+
+            <h2 id="journeyCountdown">00:00</h2>
+            <div id="journeyStatus">Timer not started.</div>
+
+            <button type="button" id="startJourneyButton"
+                    class="feature-action-button">
+                Start Journey Timer
+            </button>
+
+            <button type="button" id="stopJourneyButton"
+                    class="feature-action-button" disabled>
+                Stop Timer
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURE 11: MEDICAL INFORMATION -->
+
+<section id="medicalFeatureScreen" class="content-section" style="display:none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🩺 Medical Information</h2>
+        <p>Save important medical details for emergency reference.</p>
+
+        <div class="feature-action-box">
+
+            <label for="medicalBloodGroup">Blood Group</label>
+            <select id="medicalBloodGroup">
+                <option value="">Select blood group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+
+            <label for="medicalAllergies">Allergies</label>
+            <input type="text" id="medicalAllergies"
+                   placeholder="Enter allergies (if any)">
+
+            <label for="medicalConditions">Medical Conditions</label>
+            <input type="text" id="medicalConditions"
+                   placeholder="Enter relevant conditions (if any)">
+
+            <label for="medicalNotes">Additional Notes</label>
+            <textarea id="medicalNotes"
+                      placeholder="Enter important medical notes"></textarea>
+
+            <button type="button" id="saveMedicalButton"
+                    class="feature-action-button">
+                Save Medical Information
+            </button>
+
+            <div id="medicalResult"></div>
+            <div id="savedMedicalDisplay"></div>
+        </div>
+    </div>
+</section>
+<!-- FEATURE 12: AI SAFETY CHATBOT -->
+<section id="chatbotFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>🤖 AI Safety Chatbot</h2>
+        <p>Ask questions and get helpful safety guidance.</p>
+
+        <div class="feature-action-box">
+            <div id="chatMessages" class="chat-messages">
+                <div class="chat-bubble bot-message">
+                    Hello! 👋 I am your SafeHer Safety Assistant.
+                    How can I help you?
+                </div>
+            </div>
+
+            <form id="chatForm" class="chat-input-area">
+                <input
+                    type="text"
+                    id="chatInput"
+                    placeholder="Ask a safety question..."
+                    required
+                >
+                <button type="submit" class="feature-action-button">
+                    Send
+                </button>
+            </form>
+
+            <p class="chat-note">
+                For immediate danger in India, call emergency number 112.
+            </p>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE 13: COMMUNITY SAFETY ALERT -->
+
+<section id="communityFeatureScreen" class="content-section" style="display: none;">
+
+    <button type="button" class="back-feature-button">
+        ← Back to Safety Features
+    </button>
+
+    <div class="feature-detail-card">
+        <h2>📢 Community Safety Alert</h2>
+        <p>Share safety information and view community alerts.</p>
+
+        <div class="feature-action-box">
+
+            <h3>Share a Safety Alert</h3>
+
+            <form id="communityAlertForm">
+
+                <input
+                    type="text"
+                    id="communityArea"
+                    placeholder="Enter area name"
+                    maxlength="60"
+                    required
+                >
+
+                <select id="communityCategory" required>
+                    <option value="">Select Alert Category</option>
+                    <option value="Road Safety">Road Safety</option>
+                    <option value="Suspicious Activity">Suspicious Activity</option>
+                    <option value="Harassment">Harassment</option>
+                    <option value="Emergency">Emergency</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <textarea
+                    id="communityDescription"
+                    placeholder="Describe the safety alert..."
+                    maxlength="300"
+                    required
+                ></textarea>
+
+                <button type="submit" class="feature-action-button">
+                    📢 Post Alert
+                </button>
+
+            </form>
+
+            <h3 style="margin-top: 25px;">Recent Community Alerts</h3>
+
+            <div id="communityAlertsList">
+                <p>No community alerts available yet.</p>
+            </div>
+
+            <p class="chat-note">
+                Do not share personal contact details or exact home addresses.
+                Verify information before acting on an alert.
+            </p>
+
+        </div>
+    </div>
+</section>
+
+        <!-- EMERGENCY SERVICES -->
+        <section id="services" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">HELP AROUND YOU</span>
+                <h2>Emergency Services</h2>
+                <p>Find useful emergency services and navigation support.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <span>🗺️</span>
+                    <h3>Safe Route Navigation</h3>
+                    <p>View route and navigation information.</p>
+                    <button type="button" id="routeExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>👮</span>
+                    <h3>Nearby Police Stations</h3>
+                    <p>Find nearby police assistance.</p>
+                    <button type="button" id="policeExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🏥</span>
+                    <h3>Nearby Hospitals</h3>
+                    <p>Find nearby medical services.</p>
+                    <button type="button" id="hospitalExploreButton">Explore →</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECURITY PRECAUTIONS -->
+        <section id="precautions" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">BE AWARE, BE PREPARED</span>
+                <h2>Security Precautions</h2>
+                <p>Simple practices for everyday safety.</p>
+            </div>
+
+            <div class="precaution-grid">
+
+                <div class="precaution-card">
+                    <span>🔒</span>
+                    <h3>Digital Privacy</h3>
+                    <p>Use strong passwords and never share OTPs or private information.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>🚶</span>
+                    <h3>Travel Safety</h3>
+                    <p>Plan your journey and share travel details with a trusted person.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>📱</span>
+                    <h3>Emergency Preparedness</h3>
+                    <p>Keep emergency numbers and trusted contacts updated.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>🌐</span>
+                    <h3>Online Safety</h3>
+                    <p>Avoid sharing your live location or personal details publicly.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- EMERGENCY SERVICES -->
+        <section id="services" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">HELP AROUND YOU</span>
+                <h2>Emergency Services</h2>
+                <p>Find useful emergency services and navigation support.</p>
+            </div>
+
+            <div class="dashboard-grid">
+
+                <div class="dashboard-card">
+                    <span>🗺️</span>
+                    <h3>Safe Route Navigation</h3>
+                    <p>View route and navigation information.</p>
+                    <button type="button" id="routeExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>👮</span>
+                    <h3>Nearby Police Stations</h3>
+                    <p>Find nearby police assistance.</p>
+                    <button type="button" id="policeExploreButton">Explore →</button>
+                </div>
+
+                <div class="dashboard-card">
+                    <span>🏥</span>
+                    <h3>Nearby Hospitals</h3>
+                    <p>Find nearby medical services.</p>
+                    <button type="button" id="hospitalExploreButton">Explore →</button>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECURITY PRECAUTIONS -->
+        <section id="precautions" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">BE AWARE, BE PREPARED</span>
+                <h2>Security Precautions</h2>
+                <p>Simple practices for everyday safety.</p>
+            </div>
+
+            <div class="precaution-grid">
+
+                <div class="precaution-card">
+                    <span>🔒</span>
+                    <h3>Digital Privacy</h3>
+                    <p>Use strong passwords and never share OTPs or private information.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>🚶</span>
+                    <h3>Travel Safety</h3>
+                    <p>Plan your journey and share travel details with a trusted person.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>📱</span>
+                    <h3>Emergency Preparedness</h3>
+                    <p>Keep emergency numbers and trusted contacts updated.</p>
+                </div>
+
+                <div class="precaution-card">
+                    <span>🌐</span>
+                    <h3>Online Safety</h3>
+                    <p>Avoid sharing your live location or personal details publicly.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- HISTORY -->
+        <section id="history" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">YOUR RECORDS</span>
+                <h2>Emergency History</h2>
+                <p>Your previous emergency activities will appear here.</p>
+            </div>
+            <div class="empty-history">
+                <span>📋</span>
+                <p>No emergency records available yet.</p>
+            </div>
+        </section>
+
+        <!-- PROFILE -->
+        <section id="profile" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">YOUR ACCOUNT</span>
+                <h2>Profile & Settings</h2>
+                <p>Manage your personal account information.</p>
+            </div>
+            <div class="empty-history">
+                <span>👤</span>
+                <p>Profile settings will be available here.</p>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Women Safety & Emergency Alert System
+            <br>
+            <strong>Team Suraksha Squad</strong>
+        </footer>
+
+    </main>
+</div>
+<script src="js/script.js"></script>
+</body>
+</html>
+
+        <!-- PROFILE -->
+        <section id="profile" class="content-section">
+            <div class="section-heading">
+                <span class="tagline">YOUR ACCOUNT</span>
+                <h2>Profile & Settings</h2>
+                <p>Manage your personal account information.</p>
+            </div>
+            <div class="empty-history">
+                <span>👤</span>
+                <p>Profile settings will be available here.</p>
+            </div>
+        </section>
+
+        <footer class="dashboard-footer">
+            Women Safety & Emergency Alert System
+            <br>
+            <strong>Team Suraksha Squad</strong>
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

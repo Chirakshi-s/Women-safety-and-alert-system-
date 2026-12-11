@@ -1,0 +1,13 @@
+users (4 rows): user_id, name, phone, password_hash, email, role, account_status, created_at
+sqlite_sequence (6 rows): name, seq
+emergency_contacts (4 rows): contact_id, user_id, name, phone
+safe_locations (4 rows): location_id, name, type, coordinates
+alert_notifications (0 rows): notification_id, request_id, contact_id, recipient_phone, notification_type, delivery_status, message, created_at
+location_history (0 rows): history_id, user_id, request_id, latitude, longitude, recorded_at, source
+request_status_history (5 rows): history_id, request_id, old_status, new_status, changed_at, notes
+responder_agencies (0 rows): agency_id, agency_name, agency_type, phone, address, is_active
+request_assignments (0 rows): assignment_id, request_id, agency_id, assigned_at, assignment_status, notes
+feedback (0 rows): feedback_id, request_id, user_id, rating, comments, created_at
+emergency_requests (5 rows): request_id, user_id, timestamp, location, status
+roads (5 rows): road_id, from_location, to_location, distance
+responder_profiles (0 rows): responder_id, user_id, agency_id, designation, availability_status, created_at
