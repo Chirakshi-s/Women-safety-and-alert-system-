@@ -1,22 +1,40 @@
 // =================================
 // SOS EMERGENCY BUTTON
 // =================================
-// SOS EMERGENCY BUTTON (connected to backend Queue)
+/// SOS EMERGENCY BUTTON (real location + backend Queue)
 
 const sosButton = document.getElementById("sosButton");
 
+function getPosition() {
+    return new Promise(function(resolve) {
+        if (!navigator.geolocation) { resolve(null); return; }
+        navigator.geolocation.getCurrentPosition(
+            function(pos) { resolve(pos.coords); },
+            function() { resolve(null); },
+            { enableHighAccuracy: true, timeout: 10000 }
+        );
+    });
+}
+
 if (sosButton) {
     sosButton.addEventListener("click", async function () {
-        const confirmSOS = confirm("Are you sure you need emergency assistance?");
-        if (!confirmSOS) return;
+        if (!confirm("Are you sure you need emergency assistance?")) return;
+
+        sosButton.disabled = true;
+        const coords = await getPosition();
+
+        const payload = coords
+            ? { latitude: coords.latitude, longitude: coords.longitude }
+            : { location: "Location unavailable" };
 
         const res = await fetch("/api/sos", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             credentials: "include",
-            body: JSON.stringify({ location: "Current location (prototype)" })
+            body: JSON.stringify(payload)
         });
         const data = await res.json().catch(() => ({}));
+        sosButton.disabled = false;
 
         if (res.status === 401) {
             alert("Please login first.");
@@ -24,8 +42,9 @@ if (sosButton) {
             return;
         }
 
-        alert((data.message || "SOS sent") + ". Opening emergency dialer. Please confirm the call yourself.");
-        window.location.href = "tel:112";
+        let msg = (data.message || "SOS sent") + ". Your request is in the emergency queue.";
+        if (data.maps_link) msg += "\n\nLocation: " + data.maps_link;
+        alert(msg);
     });
 }
 // =================================

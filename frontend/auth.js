@@ -51,7 +51,7 @@ if (registerForm) {
             return;
         }
 
-        const r = await api("/api/register", "POST", { name, email, password });
+        const r = await api("/api/register", "POST", { name, email, password, phone });
 
         if (!r.ok) {
             alert(r.data.error || "Registration failed.");
@@ -79,7 +79,6 @@ if (loginForm) {
         }
 
         const r = await api("/api/login", "POST", { email, password });
-
         if (!r.ok) {
             alert(r.data.error || "Login failed.");
             return;

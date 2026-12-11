@@ -44,11 +44,20 @@ def sos():
         return jsonify({"error": "Please login first"}), 401
 
     data = request.get_json(silent=True) or {}
-    location = data.get("location") or request.args.get("location", "unknown")
+    lat = data.get("latitude")
+    lng = data.get("longitude")
+
+    if lat is not None and lng is not None:
+        location = f"{lat},{lng}"
+        maps_link = f"https://www.google.com/maps?q={lat},{lng}"
+    else:
+        location = data.get("location") or request.args.get("location", "unknown")
+        maps_link = None
 
     conn = get_db()
-    cur = conn.execute("INSERT INTO sos_requests (user_id,location) VALUES (?,?)",
-                       (uid, location))
+    cur = conn.execute(
+        "INSERT INTO sos_requests (user_id,location,latitude,longitude) VALUES (?,?,?,?)",
+        (uid, location, lat, lng))
     sos_id = cur.lastrowid
     log_history(conn, sos_id, uid, location, "pending")
     conn.commit()
@@ -57,6 +66,7 @@ def sos():
     req = {"id": sos_id, "user_id": uid, "location": location}
     dsa.add_sos(req)
     return jsonify({"message": "SOS received", "request": req,
+                    "maps_link": maps_link,
                     "people_in_queue": len(dsa.sos_queue)}), 201
 @app.route("/api/queue")
 @admin_required
@@ -119,6 +129,7 @@ def register():
     name = data.get("name")
     email = data.get("email")
     password = data.get("password")
+    phone = data.get("phone")
 
     if not (name and email and password):
         return jsonify({"error": "Name, email and password are required"}), 400
@@ -130,8 +141,8 @@ def register():
     conn = get_db()
     try:
         cur = conn.execute(
-            "INSERT INTO users (name,email,password_hash) VALUES (?,?,?)",
-            (name, email, generate_password_hash(password)))
+            "INSERT INTO users (name,email,password_hash,phone) VALUES (?,?,?,?)",
+            (name, email, generate_password_hash(password), phone))
         conn.commit()
         dsa.users_table.put(email, {"id": cur.lastrowid, "name": name})
     except sqlite3.IntegrityError:
